@@ -1,0 +1,192 @@
+
+* {
+    box-sizing: border-box;
+}
+/* =========================
+   VARIABLES TEMA CLARO (DEFAULT)
+========================= */
+:root {
+    --bg: linear-gradient(135deg, #88b4eedc, #7fa8dd); /* azul claro */
+    --text: #1f2937;
+
+    /* fondo de los recuadros*/
+    --card: rgba(255, 255, 255, 0.35);
+    --card-border: rgba(0, 0, 0, 0.5);
+
+    --primary: #2563eb;
+    --danger: #ef4444;
+
+    --shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* =========================
+   TEMA OSCURO
+========================= */
+body.dark {
+    --bg: linear-gradient(135deg, #0f172a, #1c345a, #101c35); /* azul profundo */
+    --text: #e5e7eb;
+
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+
+    --primary: #60a5fa;
+    --danger: #f87171;
+
+    --shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: system-ui, Arial;
+    color: var(--text);
+
+    background: var(--bg);
+    min-height: 100vh;
+
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* =========================
+   TITULO
+========================= */
+h1 {
+    text-align: center;
+}
+
+/* =========================
+   BOTÓN TOGGLE
+========================= */
+.dark-toggle {
+    display: block;
+    margin: 10px auto 25px auto;
+
+    background: var(--card);
+    color: var(--text);
+
+    border: 1px solid var(--card-border);
+
+    padding: 10px 14px;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+.dark-toggle:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+/* =========================
+   GRID
+========================= */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+/* =========================
+   SECTIONS / CARDS GRANDES
+========================= */
+section {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    padding: 15px;
+    border-radius: 14px;
+
+    box-shadow: var(--shadow);
+
+    transition: transform 0.3s ease;
+    overflow: hidden;
+}
+
+section:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input {
+    width: 100%;
+    max-width: 100%;
+
+    display: block;
+
+    padding: 10px 12px;
+    margin: 8px 0;
+
+    border-radius: 10px;
+
+    border: 1px solid var(--card-border);
+
+    background: rgba(255,255,255,0.25);
+    color: var(--text);
+
+    outline: none;
+
+    transition: 0.2s;
+
+    box-sizing: border-box; /* CLAVE */
+}
+
+/* modo oscuro input */
+body.dark input {
+    background: rgba(255,255,255,0.05);
+}
+
+/* =========================
+   BOTONES
+========================= */
+button {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.delete {
+    background: var(--danger);
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* =========================
+   CARDS LISTAS
+========================= */
+.card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateX(5px);
+}

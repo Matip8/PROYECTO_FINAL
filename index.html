@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestor de Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<h1>Gestor de Eventos y Participantes</h1>
+
+<!-- 🌙 BOTÓN MODO OSCURO -->
+<button onclick="toggleDarkMode()" class="dark-toggle">
+    🌙 Modo oscuro
+</button>
+
+<!-- CONTENEDOR GENERAL -->
+<div class="container">
+
+    <!-- ================= EVENTOS ================= -->
+    <section>
+        <h2>Crear Evento</h2>
+
+        <input type="text" id="nombreEvento" placeholder="Nombre del evento">
+        <input type="date" id="fechaEvento">
+        <input type="text" id="lugarEvento" placeholder="Lugar">
+        <input type="number" id="capacidadEvento" placeholder="Capacidad">
+
+        <button onclick="crearEvento()" class="primary">
+            Crear Evento
+        </button>
+    </section>
+
+    <section>
+        <h2>Lista de Eventos</h2>
+        <div id="listaEventos"></div>
+    </section>
+
+    <!-- ================= PARTICIPANTES ================= -->
+    <section>
+        <h2>Crear Participante</h2>
+
+        <input type="text" id="nombreParticipante" placeholder="Nombre completo">
+        <input type="email" id="correoParticipante" placeholder="Correo">
+        <input type="text" id="telefonoParticipante" placeholder="Teléfono">
+
+        <button onclick="crearParticipante()" class="primary">
+            Crear Participante
+        </button>
+    </section>
+
+    <section>
+        <h2>Lista de Participantes</h2>
+        <div id="listaParticipantes"></div>
+    </section>
+
+    <!-- ================= INSCRIPCIONES ================= -->
+    <section>
+        <h2>Crear Inscripción</h2>
+
+        <input type="number" id="eventoId" placeholder="ID del Evento">
+        <input type="number" id="participanteId" placeholder="ID del Participante">
+
+        <button onclick="crearInscripcion()" class="primary">
+            Crear Inscripción
+        </button>
+    </section>
+
+    <section>
+        <h2>Lista de Inscripciones</h2>
+        <div id="listaInscripciones"></div>
+    </section>
+
+</div>
+
+<!-- Axios -->
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+<!-- JS -->
+<script src="eventos.js"></script>
+<script src="participantes.js"></script>
+<script src="inscripciones.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
